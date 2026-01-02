@@ -9,15 +9,14 @@ class GoogleSignInPage extends StatefulWidget {
 }
 
 class _GoogleSignInPageState extends State<GoogleSignInPage> {
-
-
   Future<void> _handleSignIn() async {
-    final GoogleAuthService googleAuthService = GoogleAuthService();
+    final GoogleSignInService googleAuthService = GoogleSignInService();
     try {
-
       final account = await googleAuthService.signInWithGoogle();
       final tokens = googleAuthService.getTokens(account);
-      final accessToken =await  googleAuthService.getAccessToken(GoogleAuthService.defaultScopes);
+      final accessToken = await googleAuthService.getAccessToken(
+        GoogleSignInService.defaultScopes,
+      );
       if (!mounted) return;
 
       debugPrint('Signed in as ${account.email}');
@@ -35,15 +34,11 @@ class _GoogleSignInPageState extends State<GoogleSignInPage> {
           ),
         ),
       );
-
-
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Sign in failed: $error'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Sign in failed: $error')));
     }
   }
 
